@@ -1,0 +1,5 @@
+{
+  "name": "WinterGalaBeats",
+  "description": "Een slimme app voor het verzamelen van verzoeknummers voor het wintergala. Controleert automatisch op dubbele nummers en corrigeert songtitels met AI.",
+  "requestFramePermissions": []
+}
