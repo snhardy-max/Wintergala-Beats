@@ -19,6 +19,14 @@ export interface GeminiSongAnalysis {
   isRealSong: boolean;
 }
 
+export interface GitHubSettings {
+  token: string;
+  owner: string;
+  repo: string;
+  path: string;
+  branch?: string;
+}
+
 export enum AppTab {
   REQUEST = 'REQUEST',
   LIST = 'LIST',

@@ -2,9 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { Header } from './components/Header';
 import { SongForm } from './components/SongForm';
 import { SongList } from './components/SongList';
+import { Settings } from './components/Settings';
 import { Song, AppTab } from './types';
 import { getSongs } from './services/songService';
-import { PlusCircle, ListMusic } from 'lucide-react';
+import { PlusCircle, ListMusic, Settings as SettingsIcon } from 'lucide-react';
 
 const App: React.FC = () => {
   const [activeTab, setActiveTab] = useState<AppTab>(AppTab.REQUEST);
@@ -30,11 +31,11 @@ const App: React.FC = () => {
         
         {/* Mobile-friendly Tab Navigation */}
         <div className="flex justify-center mb-8">
-          <div className="bg-slate-800/80 p-1 rounded-full border border-slate-700 flex gap-1 shadow-lg backdrop-blur-md sticky top-4 z-50">
+          <div className="bg-slate-800/80 p-1 rounded-full border border-slate-700 flex gap-1 shadow-lg backdrop-blur-md sticky top-4 z-50 overflow-x-auto">
             <button
               onClick={() => setActiveTab(AppTab.REQUEST)}
               className={`
-                px-6 py-2 rounded-full text-sm font-medium transition-all flex items-center gap-2
+                px-4 md:px-6 py-2 rounded-full text-sm font-medium transition-all flex items-center gap-2 whitespace-nowrap
                 ${activeTab === AppTab.REQUEST 
                   ? 'bg-cyan-600 text-white shadow-md' 
                   : 'text-slate-400 hover:text-white hover:bg-slate-700'}
@@ -46,7 +47,7 @@ const App: React.FC = () => {
             <button
               onClick={() => setActiveTab(AppTab.LIST)}
               className={`
-                px-6 py-2 rounded-full text-sm font-medium transition-all flex items-center gap-2
+                px-4 md:px-6 py-2 rounded-full text-sm font-medium transition-all flex items-center gap-2 whitespace-nowrap
                 ${activeTab === AppTab.LIST 
                   ? 'bg-cyan-600 text-white shadow-md' 
                   : 'text-slate-400 hover:text-white hover:bg-slate-700'}
@@ -55,11 +56,23 @@ const App: React.FC = () => {
               <ListMusic className="w-4 h-4" />
               Lijst ({songs.length})
             </button>
+             <button
+              onClick={() => setActiveTab(AppTab.SETTINGS)}
+              className={`
+                px-3 py-2 rounded-full text-sm font-medium transition-all flex items-center gap-2
+                ${activeTab === AppTab.SETTINGS 
+                  ? 'bg-slate-600 text-white shadow-md' 
+                  : 'text-slate-400 hover:text-white hover:bg-slate-700'}
+              `}
+              title="Instellingen"
+            >
+              <SettingsIcon className="w-4 h-4" />
+            </button>
           </div>
         </div>
 
         <div className="transition-opacity duration-300">
-          {activeTab === AppTab.REQUEST ? (
+          {activeTab === AppTab.REQUEST && (
             <div className="animate-in fade-in zoom-in-95 duration-300">
               <SongForm existingSongs={songs} onSongAdded={handleSongAdded} />
               
@@ -79,20 +92,27 @@ const App: React.FC = () => {
                 </div>
               )}
             </div>
-          ) : (
+          )}
+
+          {activeTab === AppTab.LIST && (
             <div className="animate-in fade-in zoom-in-95 duration-300">
                <SongList songs={songs} />
+            </div>
+          )}
+
+          {activeTab === AppTab.SETTINGS && (
+            <div className="animate-in fade-in zoom-in-95 duration-300">
+               <Settings />
             </div>
           )}
         </div>
 
       </main>
 
-      {/* Footer / Explanation for Google Sheets */}
+      {/* Footer */}
       <footer className="text-center text-slate-600 text-xs py-8 px-4">
         <p>
-          Data wordt lokaal opgeslagen voor deze demo. 
-          Gebruik de "Export" knop in de lijst om nummers naar Google Sheets te kopiëren.
+          Data wordt lokaal opgeslagen. Gebruik de export functies om data te delen.
         </p>
       </footer>
     </div>
